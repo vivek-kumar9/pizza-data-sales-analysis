@@ -1,11 +1,10 @@
 /*
-   PIZZA SALES ANALYSIS — KPI & INSIGHTS
-   Purpose: KPI automation, peak hours, weekend analysis,
-   and revenue optimization insights.
+   Pizza sales analysis: KPIs, peak hours, weekend sales
+   and revenue by category and size.
 */
 
 /*
-0) BASE VIEW: ORDER REVENUE
+0) Base view: revenue per order line
 */
 CREATE OR REPLACE VIEW v_order_revenue AS
 SELECT
@@ -26,25 +25,25 @@ JOIN pizza_types pt ON p.pizza_type_id = pt.pizza_type_id;
 
 
 /* 
-1) CORE KPIs (AUTOMATED)
+1) Main KPIs
 */
 
--- Total Revenue
+-- Total revenue
 SELECT
     ROUND(SUM(revenue), 2) AS total_revenue
 FROM v_order_revenue;
 
--- Total Orders
+-- Total orders
 SELECT
     COUNT(DISTINCT order_id) AS total_orders
 FROM v_order_revenue;
 
--- Total Pizzas Sold
+-- Total pizzas sold
 SELECT
     SUM(quantity) AS total_pizzas_sold
 FROM v_order_revenue;
 
--- Average Order Value (AOV)
+-- Average order value
 SELECT
     ROUND(
         SUM(revenue) / COUNT(DISTINCT order_id),
@@ -54,8 +53,7 @@ FROM v_order_revenue;
 
 
 /* 
-2) PEAK HOURS ANALYSIS
-Identifies high-demand time windows.
+2) Orders by hour of the day
 */
 SELECT
     EXTRACT(HOUR FROM order_time) AS order_hour,
@@ -66,10 +64,10 @@ ORDER BY total_orders DESC;
 
 
 /* 
-3) DAILY / WEEKLY PATTERNS
+3) Orders by weekday and revenue by date
 */
 
--- Orders by Day of Week
+-- Orders by day of the week
 SELECT
     EXTRACT(DOW FROM order_date) AS day_of_week,  -- 0=Sunday (Postgres)
     COUNT(DISTINCT order_id) AS total_orders
@@ -77,7 +75,7 @@ FROM v_order_revenue
 GROUP BY day_of_week
 ORDER BY day_of_week;
 
--- Revenue Trend by Date
+-- Revenue by date
 SELECT
     order_date,
     ROUND(SUM(revenue), 2) AS daily_revenue
@@ -87,8 +85,8 @@ ORDER BY order_date;
 
 
 /*
-4) WEEKEND vs WEEKDAY ANALYSIS
-Supports the ~19% weekend revenue surge claim.
+4) Weekend vs weekday revenue
+For the ~19% weekend figure in the README.
 */
 SELECT
     CASE
@@ -102,8 +100,7 @@ GROUP BY day_type;
 
 
 /*
-5) CATEGORY PERFORMANCE
-Understands which pizza categories drive revenue.
+5) Revenue by pizza category
 */
 SELECT
     category,
@@ -114,8 +111,8 @@ ORDER BY category_revenue DESC;
 
 
 /* 
-6) SIZE-BASED UPSELLING INSIGHTS
- Core input for 12–15% revenue boost projection.
+6) Revenue by size
+Used for the 12-15% upselling projection.
 */
 SELECT
     size,
@@ -127,8 +124,7 @@ ORDER BY size_revenue DESC;
 
 
 /*
-7) AOV BY SIZE MIX
-Shows how larger sizes increase order value.
+7) Average order value by size
 */
 SELECT
     size,
@@ -142,8 +138,7 @@ ORDER BY aov_by_size DESC;
 
 
 /*
-8) TOP PERFORMING PIZZAS
-Useful for menu optimization & promotions.
+8) Top 10 pizzas by revenue
 */
 SELECT
     pizza_id,
@@ -156,8 +151,7 @@ LIMIT 10;
 
 
 /*  
-9) INSIGHT SUMMARY (OPTIONAL)
-One query to feed Tableau text annotations.
+9) Weekend and weekday revenue in one row, for the text on the Tableau dashboard
 */
 SELECT
     ROUND(SUM(CASE WHEN EXTRACT(DOW FROM order_date) IN (0,6) THEN revenue END), 2)

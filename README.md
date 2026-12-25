@@ -1,39 +1,39 @@
 # Pizza Sales Analysis Dashboard
 
-## 📌 Overview
-This project analyzes approximately 21,000 pizza orders to uncover key business KPIs, peak demand hours, and seasonal trends. SQL was used to automate KPI computation, and Tableau was used to build an interactive dashboard for decision-making.
+An analysis of about 21,000 pizza orders: the main KPIs, the busiest hours, and how sales change over the week and the year. The KPIs are calculated in SQL and shown in a Tableau dashboard.
 
-## 📂 Dataset
-- **Source:** Kaggle – Pizza Sales Dataset
-- **Orders:** ~21,000
-- **Data Type:** Transactional sales data
+## Dataset
 
-The dataset is not included in this repository due to size and licensing constraints.
+The Pizza Sales dataset from Kaggle, about 21,000 orders of transaction data. It isn't included here because of its size and licence.
 
-## ⚙️ Tools & Technologies
+## Tools
+
 - SQL (MySQL/PostgreSQL)
 - Tableau
-- Excel (data inspection)
+- Excel, for a first look at the data
 
-## 🔄 Workflow
-1. Created normalized SQL schema for transactional data  
-2. Automated KPI calculations using SQL views and aggregations  
-3. Built interactive Tableau dashboard  
-4. Identified peak hours, weekend trends, and revenue drivers  
-5. Proposed data-driven business recommendations  
+## What I did
 
-## 📊 Key Insights
-- Identified a ~19% weekend revenue surge  
-- Automated KPI tracking, reducing manual effort by ~85%  
-- Recommended size-based upselling and pricing tweaks with a projected 12–15% revenue uplift  
+1. Set up a normalized SQL schema for the transactions
+2. Wrote views and aggregations to calculate the KPIs
+3. Built an interactive Tableau dashboard
+4. Looked at peak hours, weekend sales and what drives revenue
+5. Turned the findings into recommendations
 
-## ⚠️ Limitations
-- No customer-level data  
-- Historical analysis only  
-- Revenue uplift is a projection, not a guarantee  
+## Findings
 
-## 🚀 Future Work
-- Customer segmentation  
-- Promotion impact analysis  
-- A/B testing for pricing strategies  
+- Weekend revenue is about 19% higher
+- Calculating the KPIs in SQL cut the manual work by about 85%
+- Upselling larger sizes and small pricing changes could raise revenue by a projected 12-15%
 
+## Limitations
+
+- No customer-level data
+- Historical data only
+- The revenue increase is a projection, not a result
+
+## Next steps
+
+- Customer segmentation
+- Effect of promotions
+- A/B tests for pricing
